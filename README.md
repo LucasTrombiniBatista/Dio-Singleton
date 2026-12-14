@@ -1,18 +1,26 @@
-## Getting Started
+# Singleton — três formas de implementar
 
-Welcome to the VS Code Java world. Here is a guideline to help you get started to write Java code in Visual Studio Code.
+Exercício do bootcamp **Java Básico da DIO** sobre o padrão de projeto Singleton: três implementações equivalentes do mesmo conceito, cada uma com uma estratégia diferente de inicialização.
 
-## Folder Structure
+| Classe | Estratégia | Quando o objeto nasce |
+| --- | --- | --- |
+| `SingletonEager` | instância criada na carga da classe | assim que a classe é usada |
+| `SingletonLazy` | instância criada no primeiro `getInstancia()` | na primeira chamada |
+| `SingletonLazyHolder` | classe interna estática (holder) | na primeira chamada, com garantia da JVM |
 
-The workspace contains two folders by default, where:
+`SingletonLazyHolder` é a versão recomendada pela literatura: é lazy e é thread-safe sem `synchronized`, porque a JVM garante a inicialização atômica da classe interna.
 
-- `src`: the folder to maintain sources
-- `lib`: the folder to maintain dependencies
+O `Test` imprime o objeto duas vezes em cada caso para mostrar que a referência é sempre a mesma.
 
-Meanwhile, the compiled output files will be generated in the `bin` folder by default.
+## Rodar
 
-> If you want to customize the folder structure, open `.vscode/settings.json` and update the related settings there.
+O projeto não tem build tool — só `src/` e o `.class` já compilado em `bin/`.
 
-## Dependency Management
+```bash
+javac -d bin src/dio/*.java
+java -cp bin dio.Test
+```
 
-The `JAVA PROJECTS` view allows you to manage your dependencies. More details can be found [here](https://github.com/microsoft/vscode-java-dependency#manage-dependencies).
+Saída esperada: o mesmo endereço de objeto impresso duas vezes para cada implementação (`dio.SingletonEager@…` repetido, e assim por diante).
+
+> Projeto de estudo. Código em `src/dio/`.
